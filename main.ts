@@ -1,3 +1,10 @@
+// Treasure Tide — Captain Mara's pirate game, this entry's own game.
+// The kit's Block Dodger starter is replaced here: game/ is a canvas 2D
+// sailing game (raise sail, steer, fire cannons, collect treasure, sink
+// black sails) that plays offline in a desktop browser, with WebAudio
+// sound and deterministic screenshot scenes via ?shot=start|play|end.
+// This file still hands the game in exactly as the kit asks: it copies
+// game/ and screenshots/ to /output and writes /output/dossier.json.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -43,6 +50,7 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log('Treasure Tide handed in: game/ and screenshots/ copied, dossier.json written.');
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
