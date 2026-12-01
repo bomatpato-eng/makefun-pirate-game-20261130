@@ -61,5 +61,32 @@
   </aside>
 </div>
 <script type="module" src="./src/main.js"></script>
+<script>
+// Screenshot helper (only when ?shot= is in the URL): after the scene renders,
+// download the canvas as a JPEG so a real gameplay screenshot can be saved.
+// Normal play (no ?shot=) is unaffected.
+(function () {
+  var params = new URLSearchParams(location.search);
+  var shot = params.get('shot');
+  if (!shot) return;
+  var names = { start: '1-start.jpg', play: '2-play.jpg', end: '3-end.jpg' };
+  var filename = names[shot] || ('shot-' + shot + '.jpg');
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      var canvas = document.getElementById('game');
+      if (!canvas || !canvas.toBlob) return;
+      canvas.toBlob(function (blob) {
+        if (!blob) return;
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
+      }, 'image/jpeg', 0.85);
+    }, 2500);
+  });
+})();
+</script>
 </body>
 </html>
